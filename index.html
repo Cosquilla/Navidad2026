@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Derselbe Mond · La misma luna</title>
+<meta name="description" content="Heiligabend in Deutschland, Nochebuena en Perú: zwei Himmel, ein Mond. Dos cielos, una sola luna.">
+<meta name="theme-color" content="#0f2233">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Derselbe Mond · La misma luna">
+<meta property="og:description" content="Heiligabend in Deutschland, Nochebuena en Perú: zwei Himmel, ein Mond. Dos cielos, una sola luna.">
+<meta property="og:url" content="https://cosquilla.github.io/Navidad2026/">
+<meta property="og:image" content="https://cosquilla.github.io/Navidad2026/bilder/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="es_PE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="bilder/mond.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="bilder/mond-180.png">
+<link rel="preload" href="fonts/grenze-gotisch.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body data-zustand="zu">
+
+<main class="retablo">
+  <header class="giebel">
+    <div class="bogen"></div>
+    <p class="lied" aria-hidden="true"><span lang="de"></span><span lang="es"></span></p>
+    <div class="kerzen" role="group" aria-label="Kerzen · Velas"></div>
+    <div class="gruss" role="status" hidden></div>
+  </header>
+
+  <div class="kasten">
+    <section class="stock" id="stock-de" aria-label="Deutschland · Alemania">
+      <div class="bild"><canvas role="img" aria-label="Verschneites Dorf vor den Alpen · Pueblo nevado frente a los Alpes"></canvas></div>
+      <div class="brett">
+        <div class="uhr"><time id="zeit-de">--:--</time><select id="ort-de" aria-label="Ort in Deutschland · Ciudad en Alemania"></select></div>
+        <p class="szene" id="szene-de"><span lang="de"></span><span lang="es"></span></p>
+      </div>
+    </section>
+
+    <section class="mitte" aria-label="Zeit · Hora">
+      <p class="stand"><span lang="de"></span><span lang="es"></span></p>
+      <div class="leiste">
+        <button type="button" class="rund" id="lauf" aria-label="Die Nacht abspielen · Reproducir la noche"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13l11-6.5z"/><path class="pause" d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"/></svg></button>
+        <div class="bahn">
+          <svg id="skala" aria-hidden="true"></svg>
+          <input type="range" id="regler" min="0" max="1440" step="1" value="0" aria-label="Uhrzeit · Hora">
+        </div>
+        <button type="button" class="jetzt" id="jetzt"><span lang="de">Jetzt</span><span lang="es">Ahora</span></button>
+      </div>
+    </section>
+
+    <section class="stock" id="stock-pe" aria-label="Peru · Perú">
+      <div class="bild"><canvas role="img" aria-label="Krippe, Lamas und Anden am Pazifik · Nacimiento, llamas y Andes junto al Pacífico"></canvas></div>
+      <div class="brett">
+        <div class="uhr"><time id="zeit-pe">--:--</time><select id="ort-pe" aria-label="Ort in Peru · Ciudad en Perú"></select></div>
+        <p class="szene" id="szene-pe"><span lang="es"></span><span lang="de"></span></p>
+      </div>
+    </section>
+
+    <button type="button" class="tueren" id="tueren" aria-label="Türen öffnen, mit Musik · Abrir las puertas, con música">
+      <span class="tuer links"><span class="blatt"><span class="oben"></span><span class="titel" lang="de">Derselbe<br>Mond</span><span class="unten"></span></span><span class="halb"><i></i></span></span>
+      <span class="tuer rechts"><span class="blatt"><span class="oben"></span><span class="titel" lang="es">La misma<br>luna</span><span class="unten"></span></span><span class="halb"><i></i></span></span>
+      <span class="hinweis"><span lang="de">Antippen</span><span lang="es">Toca aquí</span></span>
+    </button>
+  </div>
+
+  <footer class="sockel">
+    <button type="button" class="haupt" id="kerze-an"><span lang="de">Kerze anzünden</span><span lang="es">Encender una vela</span></button>
+    <button type="button" class="rund" id="ton" aria-pressed="false" aria-label="Musik · Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.2V6.4l10-2.2v11.6"/><ellipse cx="6.6" cy="18.2" rx="2.6" ry="2.1"/><ellipse cx="16.6" cy="15.8" rx="2.6" ry="2.1"/><path class="aus" d="M4 4l16 16"/></svg></button>
+    <a class="rund" id="mehr" href="#tafel-de" aria-label="Was es mit dem Mond auf sich hat · Qué pasa con la luna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 9a3.5 3.5 0 1 1 5.2 3c-1.3.8-1.8 1.4-1.8 2.8M12 18.6v.1"/></svg></a>
+  </footer>
+</main>
+
+<aside class="tafel" id="tafel-de" lang="de">
+  <h2>Derselbe Mond</h2>
+  <p>So nah war kein Vollmond seit Januar 2018. Und heute Nacht können ihn <b data-ort="de"></b> und <b data-ort="pe"></b> ein paar Stunden lang gleichzeitig sehen.</p>
+  <dl>
+    <dt>Gemeinsam sichtbar</dt>
+    <dd><b data-fenster="de"></b> in Deutschland, <b data-fenster="pe"></b> in Peru</dd>
+    <dt>Alle zusammen hinschauen</dt>
+    <dd>Wenn in Peru Mitternacht ist, ist es in Deutschland 6 Uhr früh. <span data-blick="de"></span></dd>
+    <dt>Warum er verdreht ist</dt>
+    <dd>Oben blickst du nach Süden, unten nach Norden. Darum wandert der Mond in Deutschland nach rechts und in Peru nach links. Orion steht dort auf dem Kopf.</dd>
+  </dl>
+  <p class="klein">Sonne, Mond und Sterne sind berechnet. Der Schnee ist gewünscht.</p>
+</aside>
+
+<aside class="tafel" id="tafel-pe" lang="es">
+  <h2>La misma luna</h2>
+  <p>Desde enero de 2018 ninguna luna llena había estado tan cerca. Y esta noche, durante unas horas, <b data-ort="de"></b> y <b data-ort="pe"></b> pueden verla al mismo tiempo.</p>
+  <dl>
+    <dt>Visible para todos</dt>
+    <dd><b data-fenster="pe"></b> en Perú, <b data-fenster="de"></b> en Alemania</dd>
+    <dt>Mirarla juntos</dt>
+    <dd>Cuando en Perú es medianoche, en Alemania son las 6 de la mañana. <span data-blick="es"></span></dd>
+    <dt>Por qué está al revés</dt>
+    <dd>Arriba miras hacia el sur, abajo hacia el norte. Por eso en Alemania la luna avanza hacia la derecha y en Perú hacia la izquierda. Aquí Orión está de cabeza.</dd>
+  </dl>
+  <p class="klein">El sol, la luna y las estrellas están calculados. La nieve es un deseo.</p>
+</aside>
+
+<dialog id="dialog" aria-labelledby="dialog-titel">
+  <form method="dialog" class="zu"><button aria-label="Schließen · Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <h2 id="dialog-titel"><span lang="de">Eine Kerze für alle</span><span lang="es">Una vela para todos</span></h2>
+  <ul id="liste"></ul>
+  <form id="neu">
+    <label><span><span lang="de">Name</span> · <span lang="es">Nombre</span></span><input name="name" maxlength="24" required autocomplete="off" enterkeyhint="next"></label>
+    <label><span><span lang="de">Gruß</span> · <span lang="es">Saludo</span></span><textarea name="gruss" maxlength="140" rows="2" enterkeyhint="done"></textarea></label>
+    <fieldset>
+      <legend><span lang="de">Ich bin in</span> · <span lang="es">Estoy en</span></legend>
+      <label><input type="radio" name="ort" value="de" checked><span>Deutschland</span></label>
+      <label><input type="radio" name="ort" value="pe"><span>Perú</span></label>
+      <label><input type="radio" name="ort" value="xx"><span>Unterwegs · De viaje</span></label>
+    </fieldset>
+    <button class="haupt" type="submit"><span lang="de">Anzünden</span><span lang="es">Encender</span></button>
+  </form>
+  <div id="weiter" hidden>
+    <p><span lang="de">Schick den Link weiter, dann brennen die Kerzen auch bei den anderen.</span><span lang="es">Comparte el enlace y las velas brillarán también para los demás.</span></p>
+    <button type="button" class="haupt" id="teilen"><span lang="de">Link teilen</span><span lang="es">Compartir enlace</span></button>
+    <button type="button" class="still" id="nochmal"><span lang="de">Noch eine Kerze</span><span lang="es">Otra vela</span></button>
+  </div>
+  <p class="klein"><span lang="de">Die Grüße stecken nur im Link, nicht auf einem Server. Wer den Link hat, kann sie lesen.</span><span lang="es">Los saludos viajan solo en el enlace, no en un servidor. Quien tenga el enlace puede leerlos.</span></p>
+</dialog>
+
+<noscript><p class="ohne">Für Mond und Schnee braucht diese Seite JavaScript. · Esta página necesita JavaScript para la luna y la nieve.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
