@@ -150,5 +150,5 @@ if (was === 'film') {
 }
 
 if (was === 'schnitt') {
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(BPS), '-i', path.join(ordner, 'b%05d.jpg'), '-i', path.join(ordner, 'ton.wav'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-shortest', path.join(wurzel, 'bilder/film.mp4')], { stdio: 'inherit' });
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(BPS), '-i', path.join(ordner, 'b%05d.jpg'), '-i', path.join(ordner, 'ton.wav'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-shortest', path.join(wurzel, 'bilder/film.mp4')], { stdio: 'inherit' });
 }

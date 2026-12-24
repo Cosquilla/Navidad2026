@@ -171,6 +171,8 @@ button { cursor: pointer; border: 0; background: none; }
   font: 600 1.25rem/1.1 var(--titel); color: var(--tinte); background: var(--creme);
 }
 .haupt span + span { color: var(--rot); }
+.wunsch { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: .6em; font: 600 1.3rem/1.1 var(--titel); }
+.wunsch span + span { color: #ffc64d; font-style: normal; }
 .sockel .rund { background: var(--creme); width: 46px; height: 46px; border-radius: 4px; flex: none; }
 #ton path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 #mehr path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }

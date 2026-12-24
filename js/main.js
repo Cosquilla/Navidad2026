@@ -73,7 +73,7 @@ function fensterUm(ms) {
   return { de, pe, beide: schnitt(de, pe) };
 }
 
-const dauer = (ms) => { const m = Math.max(1, Math.round(ms / 60000)); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
+const dauer = (ms) => { const m = Math.max(1, Math.round(ms / 60000)); return [m >= 60 && `${Math.floor(m / 60)} h`, m % 60 && `${m % 60} min`].filter(Boolean).join(' '); };
 const drin = (liste, t) => liste.find(([a, b]) => t >= a && t < b);
 
 function standText(t) {
@@ -376,6 +376,9 @@ $('#teilen').addEventListener('click', async () => {
 addEventListener('hashchange', () => { kerzen = K.vereine(kerzen, K.ausLink()).filter((k) => !weg.has(k.id)); sichere(); stelleKerzen(); });
 
 /* ---------- Los ---------- */
+
+// In einem fremden Rahmen reisen Kerzen nicht im Link mit, dann steht dort nur der Weihnachtsgruß
+if (self !== top) { $('#kerze-an').hidden = true; $('.wunsch').hidden = false; }
 
 if (kerzen.length) sichere();
 stelleKerzen();
